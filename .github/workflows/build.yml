@@ -17,9 +17,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        smalltalk: [ Pharo64-14, Pharo64-13, Pharo64-12 ]
+        smalltalk: [ Pharo64-15, Pharo64-14, Pharo64-13, Pharo64-12 ]
+        include:
+          - smalltalk: Pharo64-15
+            allow-failure: true
     name: ${{ matrix.smalltalk }}
+    continue-on-error: ${{ matrix.allow-failure == true }}
     steps:
       - uses: actions/checkout@v4
       - uses: hpi-swa/setup-smalltalkCI@v1
